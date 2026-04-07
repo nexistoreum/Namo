@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เหรียญนะโม - Web 3D</title>
+  
+  <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v6.1.1/dist/aframe-extras.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div id="overlay">
+    <button id="toggleButton">TH</button>
+  </div>
+
+  <a-scene
+    sound-manager
+    model-click
+    renderer="colorManagement: true;"
+    cursor="rayOrigin: mouse"
+    raycaster="objects: .cantap">
+
+    <a-assets>
+      <!-- <a-asset-item id="portal-rim-model" src="./assets/namo/scene_open_gate03_glb-opt.glb"></a-asset-item> -->
+      <!-- <a-asset-item id="moon-model" src="./assets/models/moon-ground.glb"></a-asset-item> -->
+      <!-- <a-asset-item id="platform-model" src="./assets/models/platform.glb"></a-asset-item> -->
+      <a-asset-item id="open-model" src="./assets/namo/scene_open_glb-opt.glb"></a-asset-item>
+      <a-asset-item id="bot-model" src="./assets/scene_na_mo_coins_bot02_glb-opt.glb"></a-asset-item>
+      <a-asset-item id="market-model" src="./assets/scene_na_mo_coins_market-opt.glb"></a-asset-item>
+      <a-asset-item id="market-model2" src="./assets/namo/scene_namo_coins_market_brahmin_proy_glb-opt.glb"></a-asset-item>
+      <a-asset-item id="Door1" src="./assets/namo/scene_open_gate01_glb-opt.glb"></a-asset-item>
+      <a-asset-item id="Door2" src="./assets/namo/scene_open_gate02_glb-opt.glb"></a-asset-item>
+      
+      <img id="UImap" src="assets/UI_Label_Open.png" />
+      <img id="UImap2" src="assets/UI_Label_Open_2.png" />
+      <audio id="audioTH" src="assets/06_.mp3" loop></audio>
+      <audio id="audioEN" src="assets/06_Namo.mp3" loop></audio>
+    </a-assets>
+    <a-assets>
+        <img id="skybox-img" src="./assets/textures/skybox1.jpg" />
+    </a-assets>
+    <a-entity id="cameraRig" position="0 0 5" movement-boundary>
+      <a-entity id="camera" camera look-controls wasd-controls position="0 6 0"></a-entity>
+    </a-entity>
+
+    <a-light type="ambient" intensity="0.8"></a-light>
+    <a-light type="directional" position="1 2 1" intensity="0.5"></a-light>
+
+    <a-entity id="portal-contents">
+      
+      <a-entity id="Mportal-contents" visible="true">
+        <!-- <a-entity gltf-model="#moon-model" scale="4 4 4" no-cull></a-entity> -->
+        <!-- <a-entity gltf-model="#platform-model" scale="4 4 4" no-cull></a-entity> -->
+        <a-entity gltf-model="#open-model" scale="4 4 4" animation-mixer no-cull></a-entity>
+        
+        <a-entity id="portalRim1" class="cantap" gltf-model="#Door1" position="-10 0 -10" rotation="0 45 0" scale="4 4 4" animation-mixer>
+           <a-plane src="#UImap" width="1" height="0.2" position="0 1.65 0.5" class="cantap" transparent="true"></a-plane>
+        </a-entity>
+
+        <a-entity id="portalRim2" class="cantap" gltf-model="#Door2" position="10 0 -10" rotation="0 -45 0" scale="4 4 4" animation-mixer>
+           <a-plane src="#UImap2" width="1" height="0.2" position="0 1.65 0.5" class="cantap" transparent="true"></a-plane>
+        </a-entity>
+      </a-entity>
+
+      <a-entity id="Mportal-contentsL" visible="false" position="0 0 0">
+        <a-entity gltf-model="#bot-model" scale="4 4 4" animation-mixer no-cull></a-entity>
+        <a-entity id="portalRim3" class="cantap" gltf-model="#Door2" position="0 0 20" rotation="0 180 0" scale="4 4 4" animation-mixer>
+           <a-plane id="UIportalRim3" src="#UImap" width="1" height="0.2" position="0 1.65 0.5" class="cantap" transparent="true"></a-plane>
+        </a-entity>
+      </a-entity>
+
+      <a-entity id="Mportal-contentsR" visible="false" position="0 0 0">
+        <a-entity gltf-model="#market-model" scale="4 4 4" animation-mixer no-cull></a-entity>
+        <a-entity gltf-model="#market-model2" scale="4 4 4" animation-mixer no-cull></a-entity>
+        <a-entity id="portalRim4" class="cantap" gltf-model="#Door2" position="0 0 15" rotation="0 180 0" scale="4 4 4" animation-mixer>
+           <a-plane id="UIportalRim4" src="#UImap2" width="1" height="0.2" position="0 1.65 0.5" class="cantap" transparent="true"></a-plane>
+        </a-entity>
+      </a-entity>
+
+    </a-entity>
+
+    <a-sky src="#skybox-img" rotation="0 -90 0"></a-sky>
+  </a-scene>
+
+  <script src="app.js"></script>
+</body>
+</html>

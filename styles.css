@@ -1,0 +1,78 @@
+#playButton {
+  position: absolute;
+  left: 6.25vh;
+  border-radius: 50%;
+  z-index: 50;
+  opacity: 1;
+  pointer-events: all;
+  top: 2.25vh;
+  /* bottom: 6.25vh; */
+  width: 7vh;
+  height: 5vh;
+  margin: auto;
+  display: flex;
+  padding-top: 1vh;
+  padding-bottom: 1vh;
+  align-items: center;
+  font-family: 'Nunito', monospace;
+  font-size: 120px;
+  justify-content: center;
+  color: black;
+
+  transition: opacity 0.5s ease;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  transform: translate(-50%);
+  /* left: 50%; */
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#playButton:active {
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0px 4px 4px rgba(0, 0, 0, 0);
+}
+body {
+  font-family: sans-serif;
+}
+#toggleButton {
+  all: unset;
+  position: absolute;
+  left: 3.25vh;
+  z-index: 50;
+  opacity: 1;
+  pointer-events: all;
+  top: 3vh;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #000000;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+}
+
+#toggleButton.active {
+  background-color: #840000; /* เมื่อเป็นสถานะเปิด */
+}
+#feature-background {
+  position: absolute;
+  top: 3vh;
+  right: 3vh;
+  padding: 2% 4%; /* เพิ่ม padding เพื่อให้เนื้อหาดูมีพื้นที่ */
+  z-index: 1;
+  background-color: #f0f0f0; /* ใช้สีพื้นหลังที่เบาและนุ่มนวล */
+  border-radius: 12px; /* ลดความโค้งมนเพื่อความทันสมัย */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* เพิ่มเงาเพื่อให้รู้สึกมีมิติ */
+  font-size: 1rem; /* ใช้หน่วย rem เพื่อให้ขนาดตัวอักษรยืดหยุ่นตามขนาดฟอนต์พื้นฐาน */
+  font-weight: 500; /* ใช้น้ำหนักฟอนต์ที่เหมาะสม */
+  color: #333; /* ใช้สีตัวอักษรที่เข้มเพื่อให้มองเห็นได้ชัด */
+  width: fit-content; /* ใช้ความกว้างตามเนื้อหาภายใน */
+}
+
+/* #feature-background h4 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.2rem;
+} */
